@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Routine – Tim</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --panel: #111114;
+      --panel2: #18181d;
+      --line: #252530;
+      --text: #f0ede8;
+      --muted: #7a7a8a;
+      --accent: #e8ff47;
+      --accent2: #ff4747;
+      --accent3: #47b8ff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    .app { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .header-left { display: flex; align-items: flex-start; gap: 18px; }
+
+    .avatar-wrap {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .avatar-img {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      background: var(--panel2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .avatar-img:hover { transform: scale(1.06); border-color: #fff; }
+
+    .avatar-badge {
+      position: absolute; bottom: 2px; right: 2px;
+      background: var(--accent);
+      color: #0a0a0b;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 6px;
+      letter-spacing: .04em;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 7vw, 80px);
+      line-height: .92;
+      background: linear-gradient(135deg, #f0ede8 40%, #6a6a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: .02em;
+    }
+
+    .slogan {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      margin-top: 6px;
+    }
+
+    .header-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .ghost-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── WEIGHT PROGRESS BAR ── */
+    .weight-bar-wrap {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .weight-bar-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .weight-bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--panel2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .weight-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #b8ff00);
+      border-radius: 99px;
+      transition: width .6s cubic-bezier(.34,1.56,.64,1);
+    }
+    .weight-bar-vals { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .weight-bar-vals b { color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+      margin-bottom: 22px; padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .tab:hover { color: var(--text); border-color: #3a3a4a; }
+    .tab.active { background: var(--accent); color: #0a0a0b; border-color: var(--accent); }
+
+    /* ── PAGES ── */
+    .page { display: none; animation: fadeIn .22s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      position: relative; overflow: hidden;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: #3a3a4a; }
+    .card-label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 6px; }
+    .card-value { font-family: var(--font-display); font-size: 34px; line-height: 1; display: block; margin-bottom: 4px; }
+    .card-sub { font-size: 11px; color: var(--muted); }
+
+    /* ── PANEL ── */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 12px;
+    }
+
+    h2 { font-family: var(--font-display); font-size: 24px; letter-spacing: .04em; margin-bottom: 14px; }
+    h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+
+    .coach {
+      background: var(--panel2);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #c8c5bf;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    /* ── BUTTONS ── */
+    .primary-btn {
+      background: var(--accent); color: #0a0a0b;
+      border: none; padding: 12px 22px;
+      border-radius: 11px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      transition: transform .15s, opacity .15s;
+    }
+    .primary-btn:hover { transform: translateY(-1px); opacity: .9; }
+    .primary-btn:active { transform: none; }
+
+    .danger-btn {
+      background: transparent; color: var(--accent2);
+      border: 1px solid var(--accent2); padding: 10px 18px;
+      border-radius: 11px; cursor: pointer;
+      font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      transition: background .2s;
+    }
+    .danger-btn:hover { background: rgba(255,71,71,.1); }
+
+    /* ── INPUTS ── */
+    select, input[type="number"], input[type="text"], input[type="time"], textarea {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      appearance: none;
+      transition: border-color .2s;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .form-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: block; margin-bottom: 6px; margin-top: 12px; }
+    .form-label:first-child { margin-top: 0; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .form-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+
+    /* ── GOALS ── */
+    .goals-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .goals-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: #c8c5bf;
+      padding: 11px 13px;
+      background: var(--panel2);
+      border-radius: 11px; border: 1px solid var(--line);
+    }
+    .goals-list li::before { content: '→'; color: var(--accent); font-weight: 900; flex-shrink: 0; }
+
+    /* ── EXERCISE ── */
+    .exercise {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px; margin: 8px 0;
+      transition: border-color .2s;
+    }
+    .exercise:hover { border-color: #3a3a4a; }
+    .exercise-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .exercise-name { font-weight: 700; font-size: 14px; }
+    .exercise-badge {
+      font-size: 11px; color: var(--accent);
+      background: rgba(232,255,71,.1);
+      padding: 3px 9px; border-radius: 20px;
+      font-weight: 700; letter-spacing: .04em;
+    }
+    .ex-del-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 14px; padding: 2px 6px;
+      border-radius: 6px; transition: color .2s;
+    }
+    .ex-del-btn:hover { color: var(--accent2); }
+    .set-inputs { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 7px; }
+    .set-inputs input { font-size: 13px; }
+    .input-hint { font-size: 10px; color: var(--muted); text-align: center; margin-top: 3px; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── ADD EXERCISE FORM ── */
+    .add-ex-form {
+      background: var(--panel2);
+      border: 1px dashed var(--line);
+      border-radius: 13px;
+      padding: 14px; margin-top: 10px;
+    }
+    .add-ex-form h3 { font-size: 13px; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .1em; }
+
+    /* ── PROGRESS ── */
+    .pr-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .pr-item:last-child { border-bottom: none; }
+    .pr-name { font-weight: 600; font-size: 14px; }
+    .pr-weight { font-family: var(--font-display); font-size: 22px; color: var(--accent); }
+    .log-entry { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .log-entry:last-child { border-bottom: none; }
+    .log-date { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+    .log-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    .log-exercises { display: flex; flex-wrap: wrap; gap: 5px; }
+    .log-tag { font-size: 11px; background: var(--panel2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 20px; color: var(--muted); }
+    .progress-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 24px 0; }
+
+    /* ── MACRO GRID ── */
+    .macro-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 12px; }
+    .macro-item { text-align: center; padding: 12px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; }
+    .macro-label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 6px; }
+    .macro-val { font-family: var(--font-display); font-size: 28px; line-height: 1; }
+    .macro-unit { font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+    /* ── MEAL PLAN ── */
+    .meal-plan { display: flex; flex-direction: column; gap: 7px; }
+    .meal-item { display: flex; gap: 13px; align-items: flex-start; padding: 11px 13px; background: var(--panel2); border: 1px solid var(--line); border-radius: 11px; font-size: 14px; }
+    .meal-num { font-family: var(--font-display); font-size: 20px; color: var(--accent); flex-shrink: 0; width: 24px; }
+
+    /* ── CHECK-IN ── */
+    .checkin-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .checkin-item:last-child { border-bottom: none; }
+    .checkin-date { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+    .checkin-weight { font-family: var(--font-display); font-size: 22px; color: var(--accent); margin-bottom: 5px; }
+    .checkin-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .checkin-stat { font-size: 11px; background: var(--panel2); border: 1px solid var(--line); padding: 3px 10px; border-radius: 20px; }
+
+    /* ── SETTINGS / PROFILE ── */
+    .profile-section { margin-bottom: 20px; }
+    .avatar-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .avatar-option {
+      aspect-ratio: 1;
+      background: var(--panel2);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 4px;
+      font-size: 32px;
+      transition: border-color .2s, transform .15s;
+      padding: 8px;
+    }
+    .avatar-option:hover { border-color: var(--accent); transform: scale(1.04); }
+    .avatar-option.selected { border-color: var(--accent); background: rgba(232,255,71,.07); }
+    .avatar-option span { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+
+    .notif-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .notif-toggle:last-child { border-bottom: none; }
+    .notif-label { font-size: 14px; font-weight: 600; }
+    .notif-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .toggle-switch {
+      position: relative; width: 44px; height: 24px; cursor: pointer;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute; inset: 0;
+      background: var(--line); border-radius: 99px;
+      transition: background .2s;
+    }
+    .toggle-thumb {
+      position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      background: var(--muted); border-radius: 50%;
+      transition: transform .2s, background .2s;
+    }
+    .toggle-switch input:checked ~ .toggle-track { background: var(--accent); }
+    .toggle-switch input:checked ~ .toggle-thumb { transform: translateX(20px); background: #0a0a0b; }
+
+    /* ── SHARE ── */
+    .share-box {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .share-url {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    .share-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--accent); color: #0a0a0b;
+      padding: 11px 22px; border-radius: 11px;
+      font-weight: 700; font-size: 12px;
+      text-transform: uppercase; letter-spacing: .08em;
+      z-index: 10000; pointer-events: none;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── AVATAR MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.7); z-index: 9998;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      width: min(480px, 92vw);
+      max-height: 80vh; overflow-y: auto;
+    }
+    .modal h2 { margin-bottom: 16px; }
+    .modal-close {
+      float: right; background: none; border: none;
+      color: var(--muted); cursor: pointer; font-size: 20px;
+      margin-top: -4px; transition: color .2s;
+    }
+    .modal-close:hover { color: var(--accent2); }
+
+    @media (max-width: 760px) {
+      .cards-grid, .macro-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid-2, .form-grid-4 { grid-template-columns: 1fr; }
+      .form-grid-3 { grid-template-columns: 1fr 1fr; }
+      .set-inputs { grid-template-columns: 1fr 1fr; }
+      .set-inputs input:last-child { grid-column: 1/-1; }
+      .avatar-picker { grid-template-columns: repeat(4,1fr); }
+      h1 { font-size: 48px; }
+      header { flex-direction: column; }
+      .header-btns { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="avatar-wrap" onclick="openAvatarModal()">
+        <div class="avatar-img" id="avatarDisplay">🗿</div>
+        <div class="avatar-badge">EDIT</div>
+      </div>
+      <div>
+        <p class="eyebrow" id="headerEyebrow">TimFit — prototype</p>
+        <h1 id="headerTitle">Iron Routine</h1>
+        <p class="slogan" id="headerSlogan">"We zijn er weer"</p>
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="ghost-btn" onclick="switchTab('settings')">⚙ Instellingen</button>
+      <button class="ghost-btn" id="resetBtn">Reset data</button>
+    </div>
+  </header>
+
+  <!-- WEIGHT PROGRESS BAR -->
+  <div class="weight-bar-wrap">
+    <div class="weight-bar-label">Gewicht</div>
+    <div class="weight-bar-track">
+      <div class="weight-bar-fill" id="weightBarFill" style="width:0%"></div>
+    </div>
+    <div class="weight-bar-vals"><b id="weightBarCurrent">86</b> / <span id="weightBarGoal">90</span> kg</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="training">Training</button>
+    <button class="tab" data-tab="progress">Progressie</button>
+    <button class="tab" data-tab="nutrition">Voeding</button>
+    <button class="tab" data-tab="checkin">Check-in</button>
+    <button class="tab" data-tab="settings">Instellingen</button>
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-label">Gewicht</div>
+          <span class="card-value" id="weightDisplay">86 kg</span>
+          <div class="card-sub">Doel: <span id="goalDisplay">90 kg</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Vetpercentage</div>
+          <span class="card-value">±11%</span>
+          <div class="card-sub">Focus: fluffy kwijt</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Sessies gelogd</div>
+          <span class="card-value" id="streakDisplay">0</span>
+          <div class="card-sub">trainingen</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Fase</div>
+          <span class="card-value" id="phaseDisplay" style="font-size:20px;margin-top:6px;">Maintenance</span>
+          <div class="card-sub">massa houden, vet eraf</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Vandaag</h2>
+        <p id="todayAdvice" class="coach">Start met Dag 1. Vul je gewichten in. Geen perfecte app nodig – wel discipline.</p>
+        <button class="primary-btn" onclick="switchTab('training')">Open training →</button>
+      </div>
+
+      <div class="panel">
+        <h2>Hoofddoelen</h2>
+        <ul class="goals-list">
+          <li>Weighted pull-up naar <b>+30 kg</b></li>
+          <li>Hack squat <b>sterker</b> maken</li>
+          <li>Biceps / onderarmen verbeteren <b>zonder elleboog te slopen</b></li>
+          <li>Leaner worden <b>zonder massa kwijt te raken</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="training" class="page">
+      <div class="panel">
+        <h2>Training vandaag</h2>
+        <label class="form-label">Kies training</label>
+        <select id="workoutSelect"></select>
+        <div id="workoutContent"></div>
+
+        <!-- Add exercise -->
+        <div class="add-ex-form" id="addExForm">
+          <h3>+ Oefening toevoegen</h3>
+          <div class="form-grid-2">
+            <div>
+              <label class="form-label">Naam oefening</label>
+              <input type="text" id="newExName" placeholder="bijv. Incline curl">
+            </div>
+            <div>
+              <label class="form-label">Sets × Reps</label>
+              <input type="text" id="newExSets" placeholder="bijv. 3 × 10–12">
+            </div>
+          </div>
+          <button class="ghost-btn" style="margin-top:8px;" onclick="addCustomExercise()">Toevoegen aan sessie</button>
+        </div>
+
+        <button id="saveWorkout" class="primary-btn" style="width:100%;margin-top:14px;">Training opslaan</button>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page">
+      <div class="panel">
+        <h2>PR Overzicht</h2>
+        <p class="coach">Niet gokken. Meten. Invullen. Volgende week beter.</p>
+        <div id="progressList"></div>
+      </div>
+      <div class="panel">
+        <h2>Trainingslog</h2>
+        <div id="logList"></div>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section id="nutrition" class="page">
+      <div class="panel">
+        <h2>Macros berekenen</h2>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label">Gewicht (kg)</label>
+            <input id="nutritionWeight" type="number" value="86">
+          </div>
+          <div>
+            <label class="form-label">Fase</label>
+            <select id="phaseSelect">
+              <option value="cut">Cut</option>
+              <option value="maintenance" selected>Maintenance</option>
+              <option value="bulk">Lean bulk</option>
+            </select>
+          </div>
+        </div>
+        <button id="calcNutrition" class="primary-btn">Bereken doelen</button>
+        <div id="nutritionOutput"></div>
+      </div>
+      <div class="panel">
+        <h2>Simpel eetschema</h2>
+        <div class="meal-plan">
+          <div class="meal-item"><div class="meal-num">1</div><div>Eieren of kwark met fruit</div></div>
+          <div class="meal-item"><div class="meal-num">2</div><div>Kippendijfilet slowcooker + pasta + broccoli</div></div>
+          <div class="meal-item"><div class="meal-num">3</div><div>Gehakt + rijst + groenten</div></div>
+          <div class="meal-item"><div class="meal-num">+</div><div>Kwark of proteïne shake indien nodig</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECK-IN -->
+    <section id="checkin" class="page">
+      <div class="panel">
+        <h2>Wekelijkse check-in</h2>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label">Gewicht (kg)</label>
+            <input id="checkWeight" type="number" step="0.1" placeholder="86.0">
+          </div>
+          <div>
+            <label class="form-label">Energie (1–10)</label>
+            <input id="energy" type="number" min="1" max="10" placeholder="7">
+          </div>
+          <div>
+            <label class="form-label">Honger (1–10)</label>
+            <input id="hunger" type="number" min="1" max="10" placeholder="6">
+          </div>
+          <div>
+            <label class="form-label">Slaap (1–10)</label>
+            <input id="sleep" type="number" min="1" max="10" placeholder="8">
+          </div>
+        </div>
+        <button id="saveCheckin" class="primary-btn" style="width:100%;">Check-in opslaan</button>
+        <div id="checkinHistory" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page">
+
+      <!-- Profiel -->
+      <div class="panel profile-section">
+        <h2>Profiel</h2>
+
+        <label class="form-label">Naam</label>
+        <input type="text" id="settingName" value="Tim">
+
+        <label class="form-label">Slogan</label>
+        <input type="text" id="settingSlogan" value="We zijn er weer">
+
+        <div class="form-grid-2" style="margin-top:12px;">
+          <div>
+            <label class="form-label">Huidig gewicht (kg)</label>
+            <input type="number" id="settingWeight" value="86" step="0.1">
+          </div>
+          <div>
+            <label class="form-label">Doelgewicht (kg)</label>
+            <input type="number" id="settingGoalWeight" value="90" step="0.1">
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top:14px;">Avatar kiezen</label>
+        <div class="avatar-picker" id="avatarPicker"></div>
+
+        <button class="primary-btn" style="margin-top:16px;" onclick="saveSettings()">Opslaan</button>
+      </div>
+
+      <!-- Meldingen -->
+      <div class="panel">
+        <h2>Meldingen</h2>
+        <p class="coach" style="margin-bottom:14px;">Stel je trainingstijden in. De browser stuurt je een herinnering als de tab open is.</p>
+
+        <div id="notifDays"></div>
+
+        <label class="form-label" style="margin-top:14px;">Standaard trainingstijd</label>
+        <input type="time" id="notifTime" value="18:00" style="width:180px;">
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="primary-btn" onclick="saveNotifSettings()">Meldingen opslaan</button>
+          <button class="ghost-btn" onclick="testNotif()">Test melding</button>
+        </div>
+      </div>
+
+      <!-- Deel-link -->
+      <div class="panel">
+        <h2>Delen</h2>
+        <p class="coach">Genereer een link waarmee iemand jouw progressie kan bekijken (alleen lezen).</p>
+        <button class="primary-btn" onclick="generateShareLink()">Genereer deel-link</button>
+        <div id="shareOutput"></div>
+      </div>
+
+      <!-- Danger zone -->
+      <div class="panel">
+        <h2>Data</h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="ghost-btn" onclick="exportData()">⬇ Exporteer data</button>
+          <button class="danger-btn" id="resetBtn2">✕ Reset alle data</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- AVATAR MODAL -->
+<div class="modal-overlay" id="avatarModal">
+  <div class="modal">
+    <h2>Kies je avatar <button class="modal-close" onclick="closeAvatarModal()">✕</button></h2>
+    <div class="avatar-picker" id="avatarPickerModal"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const JOJO_AVATARS = [
+  { emoji: '🗿', name: 'Jonathan' },
+  { emoji: '🎩', name: 'Joseph' },
+  { emoji: '💎', name: 'Jotaro' },
+  { emoji: '🌸', name: 'Josuke' },
+  { emoji: '🐢', name: 'Giorno' },
+  { emoji: '🏄', name: 'Jolyne' },
+  { emoji: '⚡', name: 'Johnny' },
+  { emoji: '🌀', name: 'Josefumi' },
+];
+
+const DEFAULT_WORKOUTS = [
+  {
+    id: 'w1', name: 'Dag 1 – Upper Strength',
+    coach: 'Bench hard. Pull-ups strak. Elleboog niet slopen.',
+    exercises: [
+      { name: 'Bench press', sets: '3–5', reps: '3–5' },
+      { name: 'Weighted pull-up', sets: '4', reps: '3–5' },
+      { name: 'Barbell row', sets: '3', reps: '6–8' },
+      { name: 'Overhead tricep rope', sets: '3', reps: '8–12' },
+      { name: 'Cable curl licht', sets: '2–3', reps: '10–15' }
+    ]
+  },
+  {
+    id: 'w2', name: 'Dag 2 – Lower Strength',
+    coach: 'Hack squat is hoofdwerk. Geen ego-deadlift als je brak bent.',
+    exercises: [
+      { name: 'Hack squat', sets: '4', reps: '4–6' },
+      { name: 'Deadlift', sets: '3', reps: '3–5' },
+      { name: 'Leg curl', sets: '3', reps: '8–12' },
+      { name: 'Calf raise', sets: '4', reps: '8–15' },
+      { name: 'Core plank', sets: '3', reps: '45–60 sec' }
+    ]
+  },
+  {
+    id: 'w3', name: 'Dag 3 – Upper Hypertrophy',
+    coach: 'Volume pakken. Controle boven ego.',
+    exercises: [
+      { name: 'Pull-up', sets: '4', reps: '6–10' },
+      { name: 'Incline DB press', sets: '3', reps: '8–12' },
+      { name: 'Chest-supported row', sets: '3', reps: '8–12' },
+      { name: 'Lateral raise', sets: '4', reps: '12–20' },
+      { name: 'Skull crusher', sets: '3', reps: '8–12' },
+      { name: 'Hammer curl neutraal', sets: '3', reps: '10–12' }
+    ]
+  },
+  {
+    id: 'w4', name: 'Dag 4 – Lower + Arms',
+    coach: 'Benen afmaken. Armen groeien zonder ellebooggezeur.',
+    exercises: [
+      { name: 'Hack squat volume', sets: '3', reps: '8–10' },
+      { name: 'RDL', sets: '3', reps: '6–10' },
+      { name: 'Lunges of leg press', sets: '3', reps: '10–12' },
+      { name: 'Farmer carry', sets: '4', reps: '30–45 sec' },
+      { name: 'Rope curl', sets: '3', reps: '12–15' },
+      { name: 'Overhead tricep rope', sets: '3', reps: '10–15' }
+    ]
+  }
+];
+
+let state = JSON.parse(localStorage.getItem('ironRoutine_v2') || 'null') || {
+  logs: [],
+  checkins: [],
+  profile: {
+    name: 'Tim',
+    slogan: 'We zijn er weer',
+    avatar: '🗿',
+    weight: 86,
+    goalWeight: 90
+  },
+  notif: {
+    enabled: false,
+    days: [1, 3, 5, 6],
+    time: '18:00'
+  },
+  customExercisesForSession: []
+};
+
+// Session-only extra exercises (not persisted to avoid clutter)
+let sessionExtraExercises = [];
+
+function save() {
+  localStorage.setItem('ironRoutine_v2', JSON.stringify(state));
+  renderAll();
+}
+
+// ── TOAST ──────────────────────────────────────────────────────────
+function toast(msg, duration = 2600) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), duration);
+}
+
+// ── TABS ──────────────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.page, .tab').forEach(e => e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabBtn = document.querySelector(`[data-tab="${id}"]`);
+  if (tabBtn) tabBtn.classList.add('active');
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+// ── WEIGHT BAR ─────────────────────────────────────────────────────
+function renderWeightBar() {
+  const p = state.profile;
+  const start = 80; // visual base
+  const pct = Math.min(100, Math.max(0, ((p.weight - start) / (p.goalWeight - start)) * 100));
+  document.getElementById('weightBarFill').style.width = pct + '%';
+  document.getElementById('weightBarCurrent').textContent = p.weight;
+  document.getElementById('weightBarGoal').textContent = p.goalWeight;
+}
+
+// ── AVATAR PICKER ─────────────────────────────────────────────────
+function buildAvatarPicker(containerId, onSelect) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = JOJO_AVATARS.map(a => `
+    <div class="avatar-option ${state.profile.avatar === a.emoji ? 'selected' : ''}"
+         onclick="${onSelect}('${a.emoji}', this)" title="${a.name}">
+      <span style="font-size:32px;">${a.emoji}</span>
+      <span>${a.name}</span>
+    </div>
+  `).join('');
+}
+
+function selectAvatar(emoji, el) {
+  state.profile.avatar = emoji;
+  document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll(`.avatar-option`).forEach(o => {
+    if (o.querySelector('span').textContent === emoji) o.classList.add('selected');
+  });
+  document.getElementById('avatarDisplay').textContent = emoji;
+  save();
+  toast('Avatar bijgewerkt!');
+}
+
+function openAvatarModal() {
+  buildAvatarPicker('avatarPickerModal', 'selectAvatar');
+  document.getElementById('avatarModal').classList.add('open');
+}
+function closeAvatarModal() {
+  document.getElementById('avatarModal').classList.remove('open');
+}
+document.getElementById('avatarModal').onclick = e => {
+  if (e.target === document.getElementById('avatarModal')) closeAvatarModal();
+};
+
+// ── PROFILE HEADER ─────────────────────────────────────────────────
+function renderHeader() {
+  const p = state.profile;
+  document.getElementById('avatarDisplay').textContent = p.avatar;
+  document.getElementById('headerTitle').textContent = 'Iron Routine';
+  document.getElementById('headerSlogan').textContent = `"${p.slogan}"`;
+  document.getElementById('headerEyebrow').textContent = `${p.name}Fit — prototype`;
+  document.getElementById('weightDisplay').textContent = p.weight + ' kg';
+  document.getElementById('goalDisplay').textContent = p.goalWeight + ' kg';
+  renderWeightBar();
+}
+
+// ── SETTINGS ─────────────────────────────────────────────────────
+function renderSettingsForm() {
+  const p = state.profile;
+  document.getElementById('settingName').value = p.name;
+  document.getElementById('settingSlogan').value = p.slogan;
+  document.getElementById('settingWeight').value = p.weight;
+  document.getElementById('settingGoalWeight').value = p.goalWeight;
+  buildAvatarPicker('avatarPicker', 'selectAvatar');
+  renderNotifDays();
+  document.getElementById('notifTime').value = state.notif.time || '18:00';
+}
+
+function saveSettings() {
+  state.profile.name = document.getElementById('settingName').value || 'Tim';
+  state.profile.slogan = document.getElementById('settingSlogan').value || 'We zijn er weer';
+  state.profile.weight = parseFloat(document.getElementById('settingWeight').value) || 86;
+  state.profile.goalWeight = parseFloat(document.getElementById('settingGoalWeight').value) || 90;
+  save();
+  renderHeader();
+  toast('✓ Profiel opgeslagen.');
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────────
+const DAY_NAMES = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
+const DAY_FULL  = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+
+function renderNotifDays() {
+  const el = document.getElementById('notifDays');
+  el.innerHTML = DAY_NAMES.map((d, i) => `
+    <div class="notif-toggle">
+      <div>
+        <div class="notif-label">${DAY_FULL[i]}</div>
+        <div class="notif-sub">Trainingsdag ${d}</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="notifDay${i}" ${state.notif.days.includes(i) ? 'checked' : ''}>
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </label>
+    </div>
+  `).join('');
+}
+
+function saveNotifSettings() {
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    if (document.getElementById(`notifDay${i}`)?.checked) days.push(i);
+  }
+  state.notif.days = days;
+  state.notif.time = document.getElementById('notifTime').value;
+  state.notif.enabled = days.length > 0;
+  save();
+
+  // Request browser notification permission
+  if ('Notification' in window && days.length > 0) {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        toast('✓ Meldingen ingesteld! ' + days.map(d => DAY_NAMES[d]).join(', '));
+        scheduleNotifications();
+      } else {
+        toast('Meldingen geblokkeerd door browser. Zet ze aan in browserinstellingen.');
+      }
+    });
+  } else {
+    toast('✓ Trainingstijden opgeslagen.');
+  }
+}
+
+function scheduleNotifications() {
+  // Simple daily check via localStorage timestamp
+  const now = new Date();
+  localStorage.setItem('ironNotifScheduled', JSON.stringify({
+    days: state.notif.days,
+    time: state.notif.time,
+    scheduledAt: now.toISOString()
+  }));
+}
+
+function testNotif() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        new Notification('Iron Routine 💪', {
+          body: `${state.profile.slogan} — Tijd om te trainen, ${state.profile.name}!`,
+          icon: '🗿'
+        });
+      } else {
+        toast('Zet meldingen aan in je browserinstellingen.');
+      }
+    });
+  } else {
+    toast('Browser ondersteunt geen meldingen.');
+  }
+}
+
+// Auto-check notifications on load
+function checkScheduledNotif() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const data = state.notif;
+  if (!data.enabled || !data.days.length) return;
+  const now = new Date();
+  const today = now.getDay();
+  if (!data.days.includes(today)) return;
+  const [h, m] = (data.time || '18:00').split(':').map(Number);
+  const notifTime = new Date(); notifTime.setHours(h, m, 0, 0);
+  const diff = Math.abs(now - notifTime);
+  if (diff < 60000) { // within 1 minute of scheduled time
+    const lastFired = localStorage.getItem('ironNotifLast');
+    const today_str = now.toDateString();
+    if (lastFired !== today_str) {
+      new Notification('Iron Routine 💪', {
+        body: `${data.slogan || 'We zijn er weer'} — Trainingstijd, ${state.profile.name}!`
+      });
+      localStorage.setItem('ironNotifLast', today_str);
+    }
+  }
+}
+setInterval(checkScheduledNotif, 30000);
+
+// ── SHARE LINK ────────────────────────────────────────────────────
+function generateShareLink() {
+  const shareData = {
+    profile: state.profile,
+    logs: state.logs.slice(-20),
+    checkins: state.checkins.slice(-12)
+  };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareData))));
+  const url = `${location.href.split('?')[0]}?view=${encoded}`;
+  document.getElementById('shareOutput').innerHTML = `
+    <div class="share-box">
+      <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Deel-link (alleen lezen):</div>
+      <div class="share-url">${url.length > 200 ? url.substring(0,200) + '…' : url}</div>
+      <div class="share-actions">
+        <button class="primary-btn" onclick="copyShareLink('${encodeURIComponent(url)}')">Kopieer link</button>
+        <button class="ghost-btn" onclick="document.getElementById('shareOutput').innerHTML=''">Verbergen</button>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:10px;">
+        Tip: stuur deze link naar je coach of trainingspartner. Ze zien je laatste 20 sessies en 12 check-ins.
+      </div>
+    </div>
+  `;
+}
+
+function copyShareLink(encoded) {
+  const url = decodeURIComponent(encoded);
+  navigator.clipboard.writeText(url).then(() => toast('✓ Link gekopieerd!')).catch(() => toast('Kopiëren mislukt – selecteer de link handmatig.'));
+}
+
+// ── SHARE VIEW MODE ───────────────────────────────────────────────
+function checkViewMode() {
+  const params = new URLSearchParams(location.search);
+  const viewData = params.get('view');
+  if (!viewData) return;
+  try {
+    const data = JSON.parse(decodeURIComponent(escape(atob(viewData))));
+    // Render read-only view
+    document.querySelector('.app').innerHTML = `
+      <div style="max-width:600px;margin:40px auto;padding:20px;">
+        <p style="color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:8px;">Progressie van</p>
+        <h1 style="font-family:var(--font-display);font-size:60px;line-height:.9;margin-bottom:4px;">${data.profile?.name || 'Tim'}</h1>
+        <p style="color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin-bottom:24px;">"${data.profile?.slogan || 'We zijn er weer'}"</p>
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:12px;">
+          <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">Recente trainingen</h2>
+          ${(data.logs||[]).slice().reverse().slice(0,10).map(l => `
+            <div style="padding:10px 0;border-bottom:1px solid var(--line);">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">${l.date}</div>
+              <div style="font-weight:700;font-size:14px;margin:4px 0;">${l.workout}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                ${(l.entries||[]).filter(e=>e.weight).map(e=>`<span style="font-size:11px;background:var(--panel2);border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--muted);">${e.exercise}: ${e.weight}kg${e.reps?' × '+e.reps:''}</span>`).join('')}
+              </div>
+            </div>
+          `).join('') || '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Nog geen trainingen.</p>'}
+        </div>
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;">
+          <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">Check-ins</h2>
+          ${(data.checkins||[]).slice().reverse().slice(0,6).map(c=>`
+            <div style="padding:10px 0;border-bottom:1px solid var(--line);">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">${c.date}</div>
+              <div style="font-family:var(--font-display);font-size:22px;color:var(--accent);">${c.weight} kg</div>
+            </div>
+          `).join('') || '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Nog geen check-ins.</p>'}
+        </div>
+        <p style="text-align:center;margin-top:20px;font-size:12px;color:var(--muted);">Bekijk-modus · Alleen lezen</p>
+      </div>
+    `;
+  } catch(e) {}
+}
+
+// ── TRAINING ──────────────────────────────────────────────────────
+function renderWorkoutSelect() {
+  const s = document.getElementById('workoutSelect');
+  s.innerHTML = DEFAULT_WORKOUTS.map((w, i) => `<option value="${i}">${w.name}</option>`).join('');
+  s.onchange = renderWorkout;
+  sessionExtraExercises = [];
+  renderWorkout();
+}
+
+function renderWorkout() {
+  const idx = +document.getElementById('workoutSelect').value || 0;
+  const w = DEFAULT_WORKOUTS[idx];
+  const allExercises = [...w.exercises, ...sessionExtraExercises];
+  document.getElementById('workoutContent').innerHTML =
+    `<p class="coach">${w.coach}</p>` +
+    allExercises.map((e, i) => `
+      <div class="exercise" id="exCard${i}">
+        <div class="exercise-header">
+          <span class="exercise-name">${e.name}</span>
+          <span class="exercise-badge">${e.sets} × ${e.reps}</span>
+          ${i >= w.exercises.length ? `<button class="ex-del-btn" onclick="removeSessionExercise(${i - w.exercises.length})" title="Verwijderen">✕</button>` : ''}
+        </div>
+        <div class="set-inputs">
+          <div>
+            <input placeholder="Gewicht" id="ex${i}w" type="number">
+            <div class="input-hint">kg</div>
+          </div>
+          <div>
+            <input placeholder="Reps" id="ex${i}r" type="text">
+            <div class="input-hint">reps</div>
+          </div>
+          <div>
+            <input placeholder="Notitie (optioneel)" id="ex${i}n" type="text">
+            <div class="input-hint">note</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+}
+
+function addCustomExercise() {
+  const name = document.getElementById('newExName').value.trim();
+  const sets = document.getElementById('newExSets').value.trim() || '3 × 10';
+  const parts = sets.split(/[×x]/);
+  if (!name) { toast('Geef een oefening een naam.'); return; }
+  sessionExtraExercises.push({ name, sets: parts[0]?.trim() || '3', reps: parts[1]?.trim() || '10' });
+  document.getElementById('newExName').value = '';
+  document.getElementById('newExSets').value = '';
+  renderWorkout();
+  toast(`✓ ${name} toegevoegd aan sessie.`);
+}
+
+function removeSessionExercise(idx) {
+  sessionExtraExercises.splice(idx, 1);
+  renderWorkout();
+}
+
+document.getElementById('saveWorkout').onclick = () => {
+  const idx = +document.getElementById('workoutSelect').value || 0;
+  const w = DEFAULT_WORKOUTS[idx];
+  const allExercises = [...w.exercises, ...sessionExtraExercises];
+  const entries = allExercises.map((e, i) => ({
+    exercise: e.name,
+    weight: document.getElementById(`ex${i}w`)?.value || '',
+    reps: document.getElementById(`ex${i}r`)?.value || '',
+    note: document.getElementById(`ex${i}n`)?.value || ''
+  }));
+  state.logs.push({
+    date: new Date().toLocaleDateString('nl-NL'),
+    workout: w.name,
+    entries
+  });
+  sessionExtraExercises = [];
+  save();
+  renderWorkout();
+  toast('✓ Training opgeslagen. Goed bezig, ' + state.profile.name + '!');
+};
+
+// ── DASHBOARD ────────────────────────────────────────────────────
+function renderDashboard() {
+  document.getElementById('streakDisplay').textContent = state.logs.length;
+  const msg = state.logs.length
+    ? `Je hebt ${state.logs.length} sessie${state.logs.length !== 1 ? 's' : ''} gelogd. Niet gokken – afdwingen. Volgende sessie: meer gewicht of meer reps.`
+    : `Start met Dag 1. Vul je gewichten in. Geen perfecte app nodig – wel discipline.`;
+  document.getElementById('todayAdvice').textContent = msg;
+  renderHeader();
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────
+function renderProgress() {
+  const best = {};
+  state.logs.forEach(l => l.entries.forEach(e => {
+    if (e.weight) {
+      const v = parseFloat(e.weight);
+      if (!best[e.exercise] || v > best[e.exercise]) best[e.exercise] = v;
+    }
+  }));
+
+  document.getElementById('progressList').innerHTML = Object.keys(best).length
+    ? Object.entries(best).map(([k, v]) => `
+        <div class="pr-item">
+          <span class="pr-name">${k}</span>
+          <span class="pr-weight">${v} kg</span>
+        </div>
+      `).join('')
+    : '<p class="progress-empty">Nog geen trainingen opgeslagen.</p>';
+
+  document.getElementById('logList').innerHTML = state.logs.length
+    ? state.logs.slice().reverse().map(l => `
+        <div class="log-entry">
+          <div class="log-date">${l.date}</div>
+          <div class="log-name">${l.workout}</div>
+          <div class="log-exercises">
+            ${l.entries.filter(e => e.weight).map(e =>
+              `<span class="log-tag">${e.exercise}: ${e.weight}kg${e.reps ? ' × ' + e.reps : ''}</span>`
+            ).join('')}
+          </div>
+        </div>
+      `).join('')
+    : '<p class="progress-empty">Nog geen logs.</p>';
+}
+
+// ── NUTRITION ────────────────────────────────────────────────────
+document.getElementById('calcNutrition').onclick = () => {
+  const kg = +document.getElementById('nutritionWeight').value || 86;
+  const phase = document.getElementById('phaseSelect').value;
+  let kcal = Math.round(kg * 33);
+  if (phase === 'cut') kcal -= 300;
+  if (phase === 'bulk') kcal += 250;
+  const protein = Math.round(kg * 2.1);
+  const fat = Math.round(kg * 0.8);
+  const carbs = Math.round((kcal - protein * 4 - fat * 9) / 4);
+  const label = { cut: 'Cut', maintenance: 'Maintenance', bulk: 'Lean bulk' }[phase];
+  document.getElementById('nutritionOutput').innerHTML = `
+    <div style="background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px;">
+      <div class="coach" style="margin-bottom:0;">Fase: <b>${label}</b> · Hou dit 2 weken vol voor je aanpast.</div>
+      <div class="macro-grid">
+        <div class="macro-item"><div class="macro-label">Kcal</div><div class="macro-val" style="color:var(--accent)">±${kcal}</div><div class="macro-unit">totaal</div></div>
+        <div class="macro-item"><div class="macro-label">Eiwit</div><div class="macro-val">${protein}</div><div class="macro-unit">gram</div></div>
+        <div class="macro-item"><div class="macro-label">Vet</div><div class="macro-val">${fat}</div><div class="macro-unit">gram</div></div>
+        <div class="macro-item"><div class="macro-label">Koolhydraten</div><div class="macro-val">${carbs}</div><div class="macro-unit">gram</div></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('phaseDisplay').textContent = label;
+};
+
+// ── CHECK-IN ─────────────────────────────────────────────────────
+document.getElementById('saveCheckin').onclick = () => {
+  const w = document.getElementById('checkWeight').value;
+  if (!w) { toast('Vul eerst je gewicht in.'); return; }
+  state.checkins.push({
+    date: new Date().toLocaleDateString('nl-NL'),
+    weight: w,
+    energy: document.getElementById('energy').value || '–',
+    hunger: document.getElementById('hunger').value || '–',
+    sleep: document.getElementById('sleep').value || '–'
+  });
+  // Update profile weight
+  state.profile.weight = parseFloat(w);
+  save();
+  toast('✓ Check-in opgeslagen.');
+  ['checkWeight','energy','hunger','sleep'].forEach(id => document.getElementById(id).value = '');
+};
+
+function renderCheckins() {
+  const el = document.getElementById('checkinHistory');
+  el.innerHTML = state.checkins.length
+    ? state.checkins.slice().reverse().map(c => `
+        <div class="checkin-item">
+          <div class="checkin-date">${c.date}</div>
+          <div class="checkin-weight">${c.weight} kg</div>
+          <div class="checkin-stats">
+            <span class="checkin-stat">⚡ ${c.energy}</span>
+            <span class="checkin-stat">🍽 ${c.hunger}</span>
+            <span class="checkin-stat">💤 ${c.sleep}</span>
+          </div>
+        </div>
+      `).join('')
+    : '<p class="progress-empty">Nog geen check-ins.</p>';
+}
+
+// ── EXPORT ──────────────────────────────────────────────────────
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `iron_routine_${state.profile.name}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('✓ Data geëxporteerd.');
+}
+
+// ── RESET ──────────────────────────────────────────────────────
+function resetData() {
+  if (confirm('Alle data wissen? Dit kan niet ongedaan gemaakt worden.')) {
+    localStorage.removeItem('ironRoutine_v2');
+    location.reload();
+  }
+}
+document.getElementById('resetBtn').onclick = resetData;
+document.getElementById('resetBtn2').onclick = resetData;
+
+// ── RENDER ALL ────────────────────────────────────────────────────
+function renderAll() {
+  renderDashboard();
+  renderProgress();
+  renderCheckins();
+  renderSettingsForm();
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+checkViewMode();
+renderWorkoutSelect();
+renderAll();
+</script>
+</body>
+</html>
